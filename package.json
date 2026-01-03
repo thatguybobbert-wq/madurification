@@ -1,0 +1,25 @@
+{
+  "name": "tekl",
+  "version": "1.0.0",
+  "description": "A simple, clean website that combines user-uploaded images with Nicolas Maduro using AI (Computer Vision) technology.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "canvas": "^3.2.0",
+    "dotenv": "^17.2.3",
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "face-api.js": "^0.22.2",
+    "form-data": "^4.0.5",
+    "multer": "^2.0.2",
+    "sharp": "^0.34.5"
+  }
+}

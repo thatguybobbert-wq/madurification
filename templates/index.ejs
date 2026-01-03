@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madurofication</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- X Logo -->
+    <a href="https://x.com/i/communities/2007551850422108526" target="_blank" class="x-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p>Madurofying...</p>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Madurofication</h1>
+            <p class="subtitle">Transform any face with Nicolás Maduro</p>
+            <p class="ca">CA: xxxxxxxxxxxxxxxxxx</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form method="post" enctype="multipart/form-data" class="upload-form">
+                    <div class="dropzone" id="dropzone">
+                        <input type="file" name="file" id="file" accept="image/*" required onchange="previewImage(this)">
+                        <div class="dropzone-content">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>Drop image here or <span>browse</span></p>
+                        </div>
+                    </div>
+                    
+                    <div id="preview-container">
+                        <img id="preview-image" src="#" alt="Preview">
+                        <button type="button" class="clear-btn" onclick="clearPreview()">✕</button>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Madurofy!</button>
+                </form>
+            </div>
+
+            <script>
+                const dropzone = document.getElementById('dropzone');
+                const fileInput = document.getElementById('file');
+                
+                dropzone.addEventListener('click', () => fileInput.click());
+                dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+                dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                    if (e.dataTransfer.files.length) {
+                        fileInput.files = e.dataTransfer.files;
+                        previewImage(fileInput);
+                    }
+                });
+
+                function previewImage(input) {
+                    const previewContainer = document.getElementById('preview-container');
+                    const previewImage = document.getElementById('preview-image');
+                    
+                    if (input.files && input.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            previewImage.src = e.target.result;
+                            previewContainer.classList.add('show');
+                            dropzone.style.display = 'none';
+                        };
+                        reader.readAsDataURL(input.files[0]);
+                    }
+                }
+
+                function clearPreview() {
+                    document.getElementById('preview-container').classList.remove('show');
+                    document.getElementById('dropzone').style.display = 'flex';
+                    document.getElementById('file').value = '';
+                }
+
+                document.querySelector('.upload-form').addEventListener('submit', function() {
+                    if (document.getElementById('file').files.length > 0) {
+                        document.getElementById('loading-overlay').classList.add('show');
+                    }
+                });
+            </script>
+
+            <% if (result) { %>
+            <div class="result-section">
+                <div class="image-card">
+                    <span class="label">Original</span>
+                    <img src="/uploads/<%= original %>" alt="Original">
+                </div>
+                <div class="arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+                <div class="image-card">
+                    <span class="label">Madurofied</span>
+                    <img src="/uploads/<%= result %>" alt="Madurofied">
+                </div>
+            </div>
+            <div class="actions">
+                <a href="/uploads/<%= result %>" download class="btn-download">Download</a>
+                <a href="/" class="btn-reset">Try Another</a>
+            </div>
+            <% } %>
+        </main>
+
+        <footer>
+            <p>Madurofication © 2026</p>
+        </footer>
+    </div>
+</body>
+</html>
